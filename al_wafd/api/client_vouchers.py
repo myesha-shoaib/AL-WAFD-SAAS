@@ -55,18 +55,22 @@ def download_voucher(voucher_name):
         {
             "file_url": voucher.voucher_file,
             "is_private": 1,
+            "attached_to_doctype": "Travel Voucher",
+            "attached_to_name": voucher_name,
         },
         ["name"],
         as_dict=True,
     )
 
     if not file:
-        frappe.throw("Private voucher file not found.")
+        frappe.throw(
+            "Private voucher file not found.",
+            frappe.PermissionError
+        )
 
-    from frappe.utils.file_manager import get_file
+    file_doc = frappe.get_doc("File", file.name)
 
-    filename, content = get_file(voucher.voucher_file)
-
-    frappe.local.response.filename = filename
-    frappe.local.response.filecontent = content
+    frappe.local.response.filename = file_doc.file_name
+    frappe.local.response.filecontent = file_doc.get_content()
     frappe.local.response.type = "download"
+    frappe.local.response.display_content_as = "attachment"

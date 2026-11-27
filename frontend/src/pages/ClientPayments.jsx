@@ -174,11 +174,11 @@ export default function ClientPayments() {
     }
   }
 
-  if (loading) return <div style={{ padding: 24 }}>Loading payments...</div>;
+  if (loading) return <div className="responsive-client-page" style={{ padding: 24 }}>Loading payments...</div>;
   if (error) return <div style={{ padding: 24, color: "red" }}>{error}</div>;
 
   return (
-    <div style={{ padding: 24 }}>
+    <div className="responsive-client-page" style={{ padding: 24 }}>
       <h1>My Payments & Invoices</h1>
 
       {booking && (

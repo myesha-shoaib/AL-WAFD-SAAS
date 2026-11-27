@@ -27,7 +27,7 @@ export default function Sidebar({ collapsed, mobileOpen, closeMobile }) {
     <aside className={`sidebar ${collapsed ? "collapsed" : ""} ${mobileOpen ? "mobile-open" : ""}`}>
       <div className="brand">
         <div className="brand-icon"><BrandLogo fallback={<Plane size={22} />} /></div>
-        {!collapsed && (
+        {(!collapsed || mobileOpen) && (
           <div className="brand-text">
             <strong><BrandName uppercase /></strong>
             <span>TRAVEL MANAGEMENT</span>
@@ -36,7 +36,7 @@ export default function Sidebar({ collapsed, mobileOpen, closeMobile }) {
       </div>
 
       <div className="sidebar-label">
-        {!collapsed && "MAIN MENU"}
+        {(!collapsed || mobileOpen) && "MAIN MENU"}
       </div>
 
       <nav className="sidebar-nav">
@@ -52,13 +52,13 @@ export default function Sidebar({ collapsed, mobileOpen, closeMobile }) {
             }
           >
             <Icon size={19} strokeWidth={1.8} />
-            {!collapsed && <span>{label}</span>}
+            {(!collapsed || mobileOpen) && <span>{label}</span>}
           </NavLink>
         ))}
       </nav>
 
       <div className="sidebar-footer">
-        {!collapsed && (
+        {(!collapsed || mobileOpen) && (
           <>
             <strong><BrandName /></strong>
             <span>Management System</span>

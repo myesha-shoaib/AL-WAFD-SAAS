@@ -80,11 +80,11 @@ export default function ClientTracking() {
     };
   }, []);
 
-  if (loading) return <div style={{ padding: 24 }}>Loading tracking...</div>;
+  if (loading) return <div className="responsive-client-page" style={{ padding: 24 }}>Loading tracking...</div>;
 
 
   return (
-    <div style={{ padding: 24 }}>
+    <div className="responsive-client-page" style={{ padding: 24 }}>
       <h1>My Bookings & Visa Tracking</h1>
 
       {error && (

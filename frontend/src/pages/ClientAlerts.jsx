@@ -155,7 +155,7 @@ export default function ClientAlerts() {
   }
 
   if (loading) {
-    return <div style={{ padding: 24 }}>Loading alerts...</div>;
+    return <div className="responsive-client-page" style={{ padding: 24 }}>Loading alerts...</div>;
   }
 
   if (error) {
@@ -163,7 +163,7 @@ export default function ClientAlerts() {
   }
 
   return (
-    <div style={{ padding: 24 }}>
+    <div className="responsive-client-page" style={{ padding: 24 }}>
       <h1>My Travel Alerts</h1>
 
       {success && (

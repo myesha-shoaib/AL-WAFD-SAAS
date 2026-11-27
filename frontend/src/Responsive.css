@@ -1,0 +1,62 @@
+/* Consolidated responsive layer; loaded after all existing portal styles. */
+:where(.app-main,.page-content,.client-main,.agent-content,.responsive-client-page,.client-enquiries-container) { min-width:0; }
+:where(.app-main,.client-portal,.agent-workspace,.responsive-client-page,.client-enquiries-page) :where(img,video,canvas) { max-width:100%; }
+:where(.app-main,.client-portal,.agent-workspace,.responsive-client-page,.client-enquiries-page) :where(input,select,textarea,fieldset) { min-width:0; max-width:100%; }
+:where(.app-main,.client-portal,.agent-workspace,.responsive-client-page,.client-enquiries-page) :where(h1,h2,h3,h4,p,label,dd) { overflow-wrap:anywhere; }
+.responsive-client-page { max-width:1500px; margin-inline:auto; width:100%; }
+.table-wrap,.finance-table-wrap,.operations-table-wrap,.travellers-table-wrap,.documents-table-wrap,.ae-table-wrap,.atf-table-wrap,.agent-client-table-wrap,.ph-table-wrap,.responsive-client-page div[style*="overflow-x"] { min-width:0; max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain; }
+.sidebar-nav { min-height:0; }
+@media(max-width:1024px){
+ .app-main,.app-main.collapsed { width:100%; margin-left:0; }
+ .sidebar,.sidebar.collapsed { width:min(280px,88vw)!important; transform:translateX(-105%); visibility:hidden; transition:transform .25s,visibility .25s; }
+ .sidebar.mobile-open { transform:translateX(0); visibility:visible; }
+ .sidebar.collapsed.mobile-open .nav-item { justify-content:flex-start; padding:0 14px; }
+ .sidebar.collapsed.mobile-open .brand-text,.sidebar.collapsed.mobile-open .nav-item span { display:flex; }
+ .mobile-menu { display:grid; }
+ .desktop-menu { display:none; }
+ .mobile-overlay { display:block; position:fixed; inset:0; background:#06102088; z-index:90; }
+ .topbar { padding-inline:16px; }
+ .page-content { padding:22px 18px; }
+ .dashboard-grid { grid-template-columns:minmax(0,1fr); }
+ .search-box { display:none; }
+}
+@media(max-width:768px){
+ .page-content,.client-main,.agent-content,.responsive-client-page,.client-enquiries-container { padding:16px 12px!important; width:100%; min-width:0; }
+ .client-header,.agent-topbar { padding:12px 14px; gap:10px; flex-wrap:wrap; }
+ .client-brand,.agent-brand { min-width:0; overflow-wrap:anywhere; }
+ .client-welcome,.agent-welcome,.welcome-row,.client-section-heading,.client-enquiries-header,.operations-header,.finance-heading,.travellers-header,.travellers-toolbar,.finance-toolbar,.finance-card-heading,.operations-toolbar,.agent-clients-header,.ae-header,.atf-heading,.aa-filters,.aw-journey-section-header,.aw-itinerary-heading,.booking-service-heading,.pd-header,.sp-heading,.ph-heading { flex-wrap:wrap; gap:12px; }
+ .client-welcome>*,.agent-welcome>*,.welcome-row>*,.operations-header>*,.finance-heading>*,.travellers-header>*,.finance-toolbar>*,.operations-toolbar>* { min-width:0; max-width:100%; }
+ .stats-grid,.client-stats,.client-family-grid,.client-navigation-grid,.agent-module-grid,.documents-expiry-cards,.aa-summary,.sp-summary,.ph-summary,.pd-summary { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+ .finance-detail-grid,.si-section .finance-detail-grid,.pd-grid,.traveller-details-grid,.document-details-grid,.aai-result-grid,.aw-journey-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .operations-form-grid,.quotation-grid,.quotation-item,.sp-form-grid,.traveller-form-grid,.document-edit-form,.client-enquiries-form,.family-selection-grid,.ae-grid,.booking-service-grid,.aa-filters { grid-template-columns:minmax(0,1fr); }
+ .operations-form,.finance-card,.panel,.client-family-card,.client-upload-card,.client-enquiries-card { padding:16px; min-width:0; }
+ .operations-form-actions,.traveller-form-actions,.document-details-actions,.document-edit-toolbar,.family-modal-actions,.ae-actions,.ae-form-footer,.sp-actions,.pd-actions,.pd-receipt-toolbar,.pd-cancel-toolbar,.pd-modal-actions,.booking-service-actions,.client-enquiries-actions,.si-prepare-toolbar { flex-wrap:wrap; gap:10px; }
+ .documents-filter-bar { flex-wrap:wrap; }
+ .documents-filter-bar input,.documents-filter-bar select,.finance-toolbar input,.operations-toolbar input { width:100%; min-width:0; }
+ .traveller-modal-overlay,.family-modal-overlay,.client-enquiries-modal-backdrop,.agent-drilldown-overlay,.pd-modal-backdrop { padding:12px; }
+ .traveller-modal,.traveller-form-modal,.family-modal,.client-enquiries-modal,.agent-drilldown-modal,.pd-cancel-modal,.traveller-modal:has(.document-details-grid) { width:100%; max-width:100%; max-height:calc(100dvh - 24px); overflow-y:auto; min-width:0; }
+ .profile-dropdown { max-width:calc(100vw - 24px); right:0; }
+ .profile-dropdown-header span { overflow-wrap:anywhere; white-space:normal; }
+ .aw-ai { right:12px; bottom:12px; }
+ .aw-ai-panel { width:min(420px,calc(100vw - 24px)); height:min(680px,calc(100dvh - 24px)); }
+ .aw-ai-input { min-width:0; }
+ .responsive-client-page h1,.client-welcome h1,.agent-welcome h1,.welcome-row h1 { font-size:clamp(23px,5vw,30px); }
+ :where(.app-main,.client-portal,.agent-workspace,.responsive-client-page,.client-enquiries-page,.aw-login) :where(input:not([type=checkbox]):not([type=radio]),select,textarea) { font-size:16px; }
+ :where(.app-main,.client-portal,.agent-workspace,.responsive-client-page,.client-enquiries-page,.aw-login) button { min-height:44px; max-width:100%; white-space:normal; }
+ .aw-client-alert-card div[style*="display: flex"] { flex-wrap:wrap; }
+ .aw-client-alert-card form { min-width:0; }
+ .aw-login-card { width:100%; }
+}
+@media(max-width:480px){
+ .stats-grid,.client-stats,.client-family-grid,.client-navigation-grid,.agent-module-grid,.documents-expiry-cards,.aa-summary,.sp-summary,.ph-summary,.pd-summary,.finance-detail-grid,.si-section .finance-detail-grid,.pd-grid,.traveller-details-grid,.document-details-grid,.aai-result-grid,.aw-journey-grid,.aw-home-actions,.sp-shortcuts,.pd-receipt-buttons { grid-template-columns:minmax(0,1fr); }
+ .topbar { padding-inline:10px; gap:8px; }
+ .topbar-left,.topbar-right { gap:8px; min-width:0; }
+ .breadcrumb span,.profile-details,.profile-trigger>svg { display:none; }
+ .client-document,.aw-itinerary-day-heading { flex-wrap:wrap; }
+ .client-document>* { min-width:0; overflow-wrap:anywhere; }
+ .operations-form-actions>button,.traveller-form-actions>button,.family-modal-actions>button,.sp-actions>button,.pd-modal-actions>button { flex:1 1 100%; }
+ .aw-login-form-side { padding:12px; }
+ .aw-login-card { padding:20px 16px; }
+ .aw-ai-launcher { padding:12px 16px; }
+}
+@media(prefers-reduced-motion:reduce){ .sidebar { transition:none; } }

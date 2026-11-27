@@ -3,11 +3,14 @@
 
 import frappe
 from frappe.model.document import Document
+from frappe import _
+from frappe.utils import getdate, today
 
 
 class TravellerProfile(Document):
 
     def validate(self):
+        self.validate_traveller_dates()
 
         previous = self.get_doc_before_save()
 
@@ -46,3 +49,26 @@ class TravellerProfile(Document):
                 "edited directly. Upload a replacement passport "
                 "and complete staff verification."
             )
+
+    def validate_traveller_dates(self):
+        current_date = getdate(today())
+
+        if self.date_of_birth:
+            if getdate(self.date_of_birth) > current_date:
+                frappe.throw(
+                    _("Date of birth cannot be in the future.")
+                )
+
+        if self.passport_issue_date:
+            if getdate(self.passport_issue_date) > current_date:
+                frappe.throw(
+                    _("Passport issue date cannot be in the future.")
+                )
+
+        if self.passport_issue_date and self.passport_expiry_date:
+            if getdate(self.passport_expiry_date) <= getdate(
+                self.passport_issue_date
+            ):
+                frappe.throw(
+                    _("Passport expiry date must be after the issue date.")
+                )

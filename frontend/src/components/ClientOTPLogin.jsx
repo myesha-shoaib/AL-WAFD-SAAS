@@ -120,7 +120,7 @@ export default function ClientOTPLogin() {
             id="client-mobile"
             type="tel"
             autoComplete="tel"
-            placeholder="+92 300 1234567"
+            placeholder="+966 50 123 4567"
             value={mobile}
             onChange={(event) => setMobile(event.target.value)}
             required

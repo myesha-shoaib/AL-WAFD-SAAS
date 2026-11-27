@@ -86,7 +86,7 @@ export default function ClientVouchers() {
   }
 
   return (
-    <div style={{ padding: 24 }}>
+    <div className="responsive-client-page" style={{ padding: 24 }}>
       <h1>Vouchers &amp; Itinerary</h1>
 
       <ClientItinerary />

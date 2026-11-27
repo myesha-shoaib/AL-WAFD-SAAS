@@ -71,7 +71,7 @@ def create_alert(alert_type, customer, due_date, message,
                     return
 
         if (
-            alert_type in ("Missing Document", "Payment Due")
+            alert_type in ("Missing Document", "Payment Due", "Quote Gone Quiet")
             and existing.status == "Resolved"
         ):
             alert = frappe.get_doc("Smart Alert", existing.name)

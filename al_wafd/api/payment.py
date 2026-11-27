@@ -336,7 +336,7 @@ def daily_payment_alerts():
                         enquiry.quotation_confirmed_by
                         and enquiry.quotation_confirmed_on
                     ):
-                        accepted_on = enquiry.quotation_confirmed_on
+                        accepted_on = enquiry.client_quotation_response_date
                 else:
                     # Preserve historical accepted enquiries.
                     accepted_on = enquiry.client_quotation_response_date
@@ -395,6 +395,12 @@ def daily_payment_alerts():
                     ),
                 )
 
+            else:
+                resolve_payment_alert_by_key(deposit_key)
+
+        else:
+            resolve_payment_alert_by_key(deposit_key)
+
         # Balance reminder seven days before departure
         if flt(booking.outstanding_amount) <= 0:
             resolve_payment_alert_by_key(balance_key)
@@ -420,6 +426,46 @@ def daily_payment_alerts():
                         f"{booking.outstanding_amount}. "
                         "Please visit your payment portal."
                     ),
+                )
+
+            else:
+                resolve_payment_alert_by_key(balance_key)
+
+        else:
+            resolve_payment_alert_by_key(balance_key)
+
+        # Resolve obsolete invoice due-date reminders.
+        current_invoice_key = None
+
+        if (
+            flt(booking.outstanding_amount) > 0
+            and booking.payment_due_date
+            and getdate(booking.payment_due_date) <= current_date
+        ):
+            current_invoice_key = (
+                f"payment_due:{booking.name}:"
+                f"{booking.payment_due_date}"
+            )
+
+        existing_invoice_alerts = frappe.get_all(
+            "Smart Alert",
+            filters={
+                "travel_booking": booking.name,
+                "alert_type": "Payment Due",
+                "alert_key": [
+                    "like",
+                    f"payment_due:{booking.name}:%"
+                ],
+                "status": ["in", ["Pending", "Sent"]],
+            },
+            fields=["name", "alert_key"],
+        )
+
+        for alert in existing_invoice_alerts:
+            if alert.alert_key != current_invoice_key:
+                resolve_alert(
+                    alert.name,
+                    "Invoice payment due-date reminder condition cleared."
                 )
 
         # Preserve existing invoice due-date reminders
@@ -889,7 +935,7 @@ def _validate_staff_payment_currency(invoice):
         )
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def save_staff_payment(
     invoice_name,
     mode_of_payment,
@@ -1051,7 +1097,7 @@ def save_staff_payment(
 
 # AL WAFD STAFF PAYMENT SUBMISSION
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def submit_staff_payment(payment_name):
 
     payment = frappe.get_doc("Payment Entry", payment_name)
