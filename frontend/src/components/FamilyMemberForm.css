@@ -1,0 +1,132 @@
+.family-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 24, 45, 0.65);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+}
+
+.family-modal {
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+}
+
+.family-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.family-modal-header h2 {
+    color: var(--al-wafd-primary, #0b1930);
+    margin: 0 0 8px;
+    font-size: 23px;
+}
+
+.family-modal-header p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.family-modal-header button {
+    border: 0;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.family-modal form {
+    display: grid;
+    gap: 16px;
+}
+
+.family-modal label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.family-modal input,
+.family-modal select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 14px;
+}
+
+.family-modal input:focus,
+.family-modal select:focus {
+    outline: none;
+    border-color: var(--al-wafd-secondary, #c9a46a);
+}
+
+.family-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.family-modal-actions button,
+.family-primary-button,
+.family-edit-button {
+    padding: 11px 18px;
+    border-radius: 8px;
+    border: 1px solid #dce3eb;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.family-primary-button {
+    background: var(--al-wafd-primary, #0b1930);
+    color: #ffffff;
+    border-color: transparent;
+}
+
+.family-edit-button {
+    background: #ffffff;
+    color: var(--al-wafd-primary, #0b1930);
+    margin: 12px 0;
+}
+
+.family-form-error {
+    padding: 12px;
+    margin-bottom: 15px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border-radius: 8px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.family-relationship-label {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.family-primary-button:disabled,
+.family-modal button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

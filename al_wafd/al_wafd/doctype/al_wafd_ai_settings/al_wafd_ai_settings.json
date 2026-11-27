@@ -1,0 +1,128 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "creation": "2026-11-25 01:52:02.995767",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "general_section",
+  "enabled",
+  "assistant_name",
+  "provider_section",
+  "provider",
+  "model",
+  "api_key",
+  "limits_section",
+  "max_question_length",
+  "max_output_tokens",
+  "requests_per_minute",
+  "requests_per_day",
+  "handover_section",
+  "support_whatsapp_number"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_section",
+   "fieldtype": "Section Break",
+   "label": "General Configuration"
+  },
+  {
+   "default": "0",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable AI Assistant"
+  },
+  {
+   "default": "Ask Al Wafd",
+   "fieldname": "assistant_name",
+   "fieldtype": "Data",
+   "label": "Assistant Name"
+  },
+  {
+   "fieldname": "provider_section",
+   "fieldtype": "Section Break",
+   "label": "AI Provider"
+  },
+  {
+   "default": "OpenAI",
+   "fieldname": "provider",
+   "fieldtype": "Select",
+   "label": "Provider",
+   "options": "\nOpenAI"
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Model"
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "API Key"
+  },
+  {
+   "fieldname": "limits_section",
+   "fieldtype": "Section Break",
+   "label": "Usage Limits"
+  },
+  {
+   "default": "1000",
+   "fieldname": "max_question_length",
+   "fieldtype": "Int",
+   "label": "Maximum Question Length"
+  },
+  {
+   "default": "600",
+   "fieldname": "max_output_tokens",
+   "fieldtype": "Int",
+   "label": "Maximum Output Tokens"
+  },
+  {
+   "default": "5",
+   "fieldname": "requests_per_minute",
+   "fieldtype": "Int",
+   "label": "Requests Per Minute Per User"
+  },
+  {
+   "default": "50",
+   "fieldname": "requests_per_day",
+   "fieldtype": "Int",
+   "label": "Requests Per Day Per User"
+  },
+  {
+   "fieldname": "handover_section",
+   "fieldtype": "Section Break",
+   "label": "Human Assistance"
+  },
+  {
+   "fieldname": "support_whatsapp_number",
+   "fieldtype": "Data",
+   "label": "Support WhatsApp Number"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-11-25 01:52:02.995767",
+ "modified_by": "Administrator",
+ "module": "Al Wafd",
+ "name": "Al Wafd AI Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

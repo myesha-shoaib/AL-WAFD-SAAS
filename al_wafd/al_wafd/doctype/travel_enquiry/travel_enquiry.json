@@ -1,0 +1,245 @@
+{
+  "actions": [],
+  "allow_bulk_edit": 1,
+  "allow_rename": 1,
+  "autoname": "ENQ-.YYYY.-.#####",
+  "creation": "2026-11-20 19:04:27.052230",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "enquiry_information",
+    "enquiry_date",
+    "customer",
+    "travel_agent",
+    "traveller_profile",
+    "additional_travellers",
+    "travel_type",
+    "destination_country",
+    "departure_date",
+    "return_date",
+    "number_of_travellers",
+    "enquiry_status",
+    "estimated_budget",
+    "special_requirements",
+    "quotation",
+    "enquiry_source",
+    "client_quotation_response",
+    "client_quotation_remarks",
+    "client_quotation_response_date",
+    "quotation_approval_section",
+    "acceptance_quotation",
+    "quotation_confirmed_by",
+    "quotation_confirmed_on"
+  ],
+  "fields": [
+    {
+      "fieldname": "enquiry_information",
+      "fieldtype": "Section Break",
+      "label": "Enquiry Information"
+    },
+    {
+      "fieldname": "enquiry_date",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "Enquiry Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "customer",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "Customer",
+      "options": "Customer",
+      "reqd": 1
+    },
+    {
+      "fieldname": "traveller_profile",
+      "fieldtype": "Link",
+      "in_filter": 1,
+      "in_list_view": 1,
+      "label": "Traveller Profile",
+      "options": "Traveller Profile"
+    },
+    {
+      "fieldname": "travel_type",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "Travel Type",
+      "options": "Umrah\nHajj\nHoliday\nBusiness\nFamily Visit\nOther",
+      "reqd": 1
+    },
+    {
+      "fieldname": "destination_country",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "Destination Country\t",
+      "options": "Country",
+      "reqd": 1
+    },
+    {
+      "fieldname": "departure_date",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Departure Date\t"
+    },
+    {
+      "fieldname": "return_date",
+      "fieldtype": "Date",
+      "label": "Return Date"
+    },
+    {
+      "default": "1",
+      "fieldname": "number_of_travellers",
+      "fieldtype": "Int",
+      "label": "Number of Travellers",
+      "reqd": 1
+    },
+    {
+      "default": "New",
+      "fieldname": "enquiry_status",
+      "fieldtype": "Select",
+      "label": "Enquiry Status",
+      "options": "New\nUnder Review\nQuotation Sent\nPending Staff Confirmation\nQuotation Accepted\nConfirmed\nCancelled"
+    },
+    {
+      "fieldname": "estimated_budget",
+      "fieldtype": "Currency",
+      "label": "Estimated Budget"
+    },
+    {
+      "fieldname": "special_requirements",
+      "fieldtype": "Small Text",
+      "label": "Special Requirements"
+    },
+    {
+      "fieldname": "quotation",
+      "fieldtype": "Link",
+      "label": "Quotation",
+      "options": "Quotation"
+    },
+    {
+      "fieldname": "enquiry_source",
+      "fieldtype": "Select",
+      "label": "Enquiry Source",
+      "options": "Website\nClient Portal\nAgent Portal\nWhatsApp\nEmail\nPhone\nWalk-in"
+    },
+    {
+      "fieldname": "client_quotation_response",
+      "fieldtype": "Select",
+      "label": "Client Quotation Response",
+      "options": "\nPending\nAccepted\nChanges Requested",
+      "read_only": 1
+    },
+    {
+      "fieldname": "client_quotation_remarks",
+      "fieldtype": "Small Text",
+      "label": "Client Quotation Remarks",
+      "read_only": 1
+    },
+    {
+      "fieldname": "client_quotation_response_date",
+      "fieldtype": "Datetime",
+      "label": "Client Quotation Response Date",
+      "read_only": 1
+    },
+    {
+      "fieldname": "quotation_sent_on",
+      "label": "Quotation Sent On",
+      "fieldtype": "Datetime",
+      "read_only": 1,
+      "hidden": 1
+    },
+    {
+      "fieldname": "travel_agent",
+      "label": "Travel Agent",
+      "fieldtype": "Link",
+      "options": "Travel Agent",
+      "description": "Agent responsible for this specific enquiry or booking."
+    },
+    {
+      "fieldname": "additional_travellers",
+      "label": "Additional Travellers",
+      "fieldtype": "Table",
+      "options": "Travel Participant",
+      "description": "Additional travellers belonging to the same customer. Do not repeat the primary traveller."
+    },
+    {
+      "fieldname": "quotation_approval_section",
+      "label": "Staff Quotation Confirmation",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "acceptance_quotation",
+      "label": "Accepted Quotation Reference",
+      "fieldtype": "Link",
+      "options": "Quotation",
+      "read_only": 1,
+      "no_copy": 1
+    },
+    {
+      "fieldname": "quotation_confirmed_by",
+      "label": "Confirmed By",
+      "fieldtype": "Link",
+      "options": "User",
+      "read_only": 1,
+      "no_copy": 1
+    },
+    {
+      "fieldname": "quotation_confirmed_on",
+      "label": "Confirmed On",
+      "fieldtype": "Datetime",
+      "read_only": 1,
+      "no_copy": 1
+    }
+  ],
+  "grid_page_length": 50,
+  "index_web_pages_for_search": 1,
+  "link_display_mode": "Search",
+  "links": [],
+  "modified": "2026-11-20 21:21:24.727362",
+  "modified_by": "Administrator",
+  "module": "Al Wafd",
+  "name": "Travel Enquiry",
+  "naming_rule": "Expression",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "role": "Travel Manager",
+      "permlevel": 0,
+      "read": 1,
+      "create": 1,
+      "write": 1,
+      "delete": 0
+    },
+    {
+      "role": "Travel Staff",
+      "permlevel": 0,
+      "read": 1,
+      "create": 1,
+      "write": 1,
+      "delete": 0
+    }
+  ],
+  "row_format": "Dynamic",
+  "rows_threshold_for_grid_search": 20,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1
+}

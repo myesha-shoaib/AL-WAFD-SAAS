@@ -1,0 +1,232 @@
+{
+  "actions": [],
+  "allow_bulk_edit": 1,
+  "allow_rename": 1,
+  "autoname": "BKG-.YYYY.-.#####",
+  "creation": "2026-11-20 21:22:56.976214",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "booking_information_section",
+    "booking_date",
+    "customer",
+    "travel_agent",
+    "traveller_profile",
+    "additional_travellers",
+    "travel_enquiry",
+    "destination_country",
+    "departure_date",
+    "return_date",
+    "number_of_travellers",
+    "booking_status",
+    "quotation",
+    "payment_section",
+    "currency",
+    "package_amount",
+    "required_deposit_amount",
+    "paid_amount",
+    "outstanding_amount",
+    "payment_due_date",
+    "payment_status",
+    "document_checklist_section",
+    "required_documents"
+  ],
+  "fields": [
+    {
+      "fieldname": "booking_information_section",
+      "fieldtype": "Section Break",
+      "label": "Booking Information"
+    },
+    {
+      "fieldname": "booking_date",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Booking Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "customer",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Customer",
+      "options": "Customer",
+      "reqd": 1
+    },
+    {
+      "fieldname": "traveller_profile",
+      "fieldtype": "Link",
+      "label": "Traveller Profile",
+      "options": "Traveller Profile"
+    },
+    {
+      "fieldname": "travel_enquiry",
+      "fieldtype": "Link",
+      "label": "Travel Enquiry",
+      "options": "Travel Enquiry"
+    },
+    {
+      "fieldname": "destination_country",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Destination Country",
+      "options": "Country",
+      "reqd": 1
+    },
+    {
+      "fieldname": "departure_date",
+      "fieldtype": "Date",
+      "label": "Departure Date"
+    },
+    {
+      "fieldname": "return_date",
+      "fieldtype": "Date",
+      "label": "Return Date"
+    },
+    {
+      "fieldname": "number_of_travellers",
+      "fieldtype": "Int",
+      "in_list_view": 1,
+      "label": "Number of Travellers",
+      "reqd": 1
+    },
+    {
+      "default": "Pending",
+      "fieldname": "booking_status",
+      "fieldtype": "Select",
+      "label": "Booking Status",
+      "options": "Pending\nAwaiting Payment\nConfirmed\nIn Progress\nCompleted\nCancelled"
+    },
+    {
+      "fieldname": "quotation",
+      "fieldtype": "Link",
+      "label": "Quotation",
+      "options": "Quotation",
+      "read_only": 1
+    },
+    {
+      "fieldname": "payment_section",
+      "fieldtype": "Section Break",
+      "label": "Payment Information"
+    },
+    {
+      "fieldname": "currency",
+      "fieldtype": "Link",
+      "label": "Currency",
+      "options": "Currency",
+      "default": "SAR"
+    },
+    {
+      "fieldname": "package_amount",
+      "fieldtype": "Currency",
+      "label": "Package Amount",
+      "options": "currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "paid_amount",
+      "fieldtype": "Currency",
+      "label": "Paid Amount",
+      "options": "currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "outstanding_amount",
+      "fieldtype": "Currency",
+      "label": "Outstanding Amount",
+      "options": "currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "payment_due_date",
+      "fieldtype": "Date",
+      "label": "Payment Due Date",
+      "read_only": 1
+    },
+    {
+      "fieldname": "payment_status",
+      "fieldtype": "Select",
+      "label": "Payment Status",
+      "options": "Not Invoiced\nUnpaid\nPartially Paid\nPaid\nOverdue",
+      "default": "Not Invoiced",
+      "read_only": 1
+    },
+    {
+      "fieldname": "document_checklist_section",
+      "fieldtype": "Section Break",
+      "label": "Required Document Checklist"
+    },
+    {
+      "fieldname": "required_documents",
+      "fieldtype": "Table",
+      "label": "Required Documents",
+      "options": "Travel Document Requirement"
+    },
+    {
+      "fieldname": "required_deposit_amount",
+      "fieldtype": "Currency",
+      "label": "Required Deposit Amount",
+      "options": "currency",
+      "non_negative": 1,
+      "description": "Agreed deposit amount payable within 48 hours of quotation acceptance."
+    },
+    {
+      "fieldname": "travel_agent",
+      "label": "Travel Agent",
+      "fieldtype": "Link",
+      "options": "Travel Agent",
+      "description": "Agent responsible for this specific enquiry or booking."
+    },
+    {
+      "fieldname": "additional_travellers",
+      "label": "Additional Travellers",
+      "fieldtype": "Table",
+      "options": "Travel Participant",
+      "description": "Additional travellers belonging to the same customer. Do not repeat the primary traveller."
+    }
+  ],
+  "grid_page_length": 50,
+  "index_web_pages_for_search": 1,
+  "link_display_mode": "Search",
+  "links": [],
+  "modified": "2026-11-21 11:55:36.907499",
+  "modified_by": "Administrator",
+  "module": "Al Wafd",
+  "name": "Travel Booking",
+  "naming_rule": "Expression",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "role": "Travel Manager",
+      "permlevel": 0,
+      "read": 1,
+      "create": 1,
+      "write": 1,
+      "delete": 0
+    },
+    {
+      "role": "Travel Staff",
+      "permlevel": 0,
+      "read": 1,
+      "create": 1,
+      "write": 1,
+      "delete": 0
+    }
+  ],
+  "row_format": "Dynamic",
+  "rows_threshold_for_grid_search": 20,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": []
+}

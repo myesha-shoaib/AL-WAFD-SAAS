@@ -1,0 +1,75 @@
+
+.operations-page { padding: 28px; color: #172b4d; }
+.operations-header, .operations-toolbar, .operations-form-header,
+.operations-form-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:22px; }
+.operations-header h1 { margin:6px 0; font-size:28px; }
+.operations-header p { font-size:12px; letter-spacing:2px; color:#64748b; }
+.operations-page button { padding:10px 15px; border:1px solid #d8e0e8; border-radius:9px; background:white; cursor:pointer; }
+.operations-header button, .operations-form-actions button[type=submit] { background:#164e63; color:white; border-color:#164e63; }
+.operations-toolbar { justify-content:flex-start; }
+.operations-toolbar input { width:min(400px,100%); }
+.operations-page input, .operations-page select, .operations-page textarea { padding:11px; border:1px solid #d8e0e8; border-radius:8px; width:100%; box-sizing:border-box; }
+.operations-table-wrap { overflow:auto; background:white; border:1px solid #e2e8f0; border-radius:12px; }
+.operations-table-wrap table { width:100%; border-collapse:collapse; }
+.operations-table-wrap th, .operations-table-wrap td { padding:14px; text-align:left; border-bottom:1px solid #edf2f7; white-space:nowrap; }
+.operations-table-wrap th { background:#f8fafc; text-transform:capitalize; font-size:12px; }
+.operations-form { background:white; padding:24px; border:1px solid #e2e8f0; border-radius:12px; }
+.operations-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.operations-form-grid label { display:flex; flex-direction:column; gap:7px; font-size:13px; }
+.operations-form-actions { justify-content:flex-end; margin-top:25px; }
+.operations-error { color:#991b1b; background:#fef2f2; padding:14px; margin-bottom:15px; border-radius:8px; white-space:pre-wrap; }
+.operations-notice { color:#166534; background:#f0fdf4; padding:14px; margin-bottom:15px; border-radius:8px; }
+@media(max-width:700px) {
+  .operations-page { padding:15px; }
+  .operations-header { align-items:flex-start; flex-direction:column; }
+  .operations-form-grid { grid-template-columns:1fr; }
+}
+
+/* AL WAFD RESPONSIVE REFINEMENT */
+
+.operations-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.operations-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.operations-table-wrap table {
+    width: 100%;
+    min-width: max-content;
+}
+
+.operations-toolbar {
+    flex-wrap: wrap;
+}
+
+.operations-toolbar input {
+    flex: 1 1 220px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.operations-form-grid > * {
+    min-width: 0;
+}
+
+@media (max-width: 700px) {
+    .operations-page {
+        padding: 8px;
+    }
+
+    .operations-form {
+        padding: 15px;
+    }
+
+    .operations-form-actions,
+    .operations-form-header {
+        flex-wrap: wrap;
+    }
+}

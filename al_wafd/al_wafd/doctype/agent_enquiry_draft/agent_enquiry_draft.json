@@ -1,0 +1,188 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 0,
+ "allow_rename": 0,
+ "autoname": "format:AED-{YYYY}-{#####}",
+ "creation": "2026-11-25 02:07:39.888090",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "draft_information",
+  "travel_agent",
+  "customer",
+  "status",
+  "travel_information",
+  "travel_type",
+  "destination_country",
+  "departure_date",
+  "return_date",
+  "number_of_travellers",
+  "traveller_profile",
+  "additional_travellers",
+  "requirements_section",
+  "estimated_budget",
+  "hotel_requirements",
+  "special_requirements",
+  "submission_section",
+  "travel_enquiry",
+  "submitted_on",
+  "submitted_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "draft_information",
+   "fieldtype": "Section Break",
+   "label": "Draft Information"
+  },
+  {
+   "fieldname": "travel_agent",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Travel Agent",
+   "options": "Travel Agent",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nSubmitted",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "travel_information",
+   "fieldtype": "Section Break",
+   "label": "Travel Information"
+  },
+  {
+   "fieldname": "travel_type",
+   "fieldtype": "Select",
+   "label": "Travel Type",
+   "options": "\nUmrah\nHajj\nHoliday\nBusiness\nFamily Visit\nOther"
+  },
+  {
+   "fieldname": "destination_country",
+   "fieldtype": "Link",
+   "label": "Destination Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "departure_date",
+   "fieldtype": "Date",
+   "label": "Departure Date"
+  },
+  {
+   "fieldname": "return_date",
+   "fieldtype": "Date",
+   "label": "Return Date"
+  },
+  {
+   "default": "1",
+   "fieldname": "number_of_travellers",
+   "fieldtype": "Int",
+   "label": "Number of Travellers"
+  },
+  {
+   "fieldname": "traveller_profile",
+   "fieldtype": "Link",
+   "label": "Primary Traveller",
+   "options": "Traveller Profile"
+  },
+  {
+   "fieldname": "additional_travellers",
+   "fieldtype": "Table",
+   "label": "Additional Travellers",
+   "options": "Travel Participant"
+  },
+  {
+   "fieldname": "requirements_section",
+   "fieldtype": "Section Break",
+   "label": "Travel Requirements"
+  },
+  {
+   "fieldname": "estimated_budget",
+   "fieldtype": "Currency",
+   "label": "Estimated Budget"
+  },
+  {
+   "fieldname": "hotel_requirements",
+   "fieldtype": "Small Text",
+   "label": "Hotel Requirements"
+  },
+  {
+   "fieldname": "special_requirements",
+   "fieldtype": "Small Text",
+   "label": "Special Requirements"
+  },
+  {
+   "fieldname": "submission_section",
+   "fieldtype": "Section Break",
+   "label": "Submission Information"
+  },
+  {
+   "fieldname": "travel_enquiry",
+   "fieldtype": "Link",
+   "label": "Travel Enquiry",
+   "no_copy": 1,
+   "options": "Travel Enquiry",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "submitted_on",
+   "fieldtype": "Datetime",
+   "label": "Submitted On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "submitted_by",
+   "fieldtype": "Link",
+   "label": "Submitted By",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 0,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-11-25 02:07:39.888090",
+ "modified_by": "Administrator",
+ "module": "Al Wafd",
+ "name": "Agent Enquiry Draft",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Travel Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

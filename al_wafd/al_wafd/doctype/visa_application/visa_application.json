@@ -1,0 +1,166 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "VISA-.YYYY.-.#####",
+ "creation": "2026-11-20 21:30:56.665020",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "visa_information_section",
+  "application_date",
+  "customer",
+  "traveller_profile",
+  "travel_booking",
+  "visa_country",
+  "visa_type",
+  "visa_reference_number",
+  "submission_date",
+  "expected_decision_date",
+  "visa_expiry_date",
+  "visa_status",
+  "visa_alert_settings_section",
+  "staff_alert_days",
+  "client_alert_days"
+ ],
+ "fields": [
+  {
+   "fieldname": "visa_information_section",
+   "fieldtype": "Section Break",
+   "label": "Visa Information"
+  },
+  {
+   "fieldname": "application_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Application Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "traveller_profile",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Traveller Profile",
+   "options": "Traveller Profile",
+   "reqd": 1
+  },
+  {
+   "fieldname": "travel_booking",
+   "fieldtype": "Link",
+   "label": "Travel Booking",
+   "options": "Travel Booking"
+  },
+  {
+   "fieldname": "visa_country",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Visa Country",
+   "options": "Country",
+   "reqd": 1
+  },
+  {
+   "fieldname": "visa_type",
+   "fieldtype": "Data",
+   "label": "Visa Type"
+  },
+  {
+   "fieldname": "visa_reference_number",
+   "fieldtype": "Data",
+   "label": "Visa Reference Number"
+  },
+  {
+   "fieldname": "submission_date",
+   "fieldtype": "Date",
+   "label": "Submission Date"
+  },
+  {
+   "fieldname": "expected_decision_date",
+   "fieldtype": "Date",
+   "label": "Expected Decision Date"
+  },
+  {
+   "fieldname": "visa_expiry_date",
+   "fieldtype": "Date",
+   "label": "Visa Expiry Date"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "visa_status",
+   "fieldtype": "Select",
+   "label": "Visa Status",
+   "options": "Draft\nDocuments Pending\nReady for Submission\nSubmitted\nUnder Process\nApproved\nRejected\nCancelled"
+  },
+  {
+   "fieldname": "visa_alert_settings_section",
+   "fieldtype": "Section Break",
+   "label": "Visa Alert Settings"
+  },
+  {
+   "fieldname": "staff_alert_days",
+   "fieldtype": "Int",
+   "label": "Staff Reminder Days Before Travel",
+   "default": "14",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "client_alert_days",
+   "fieldtype": "Int",
+   "label": "Client Reminder Days Before Travel",
+   "default": "7",
+   "non_negative": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-11-20 21:38:49.804959",
+ "modified_by": "Administrator",
+ "module": "Al Wafd",
+ "name": "Visa Application",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Travel Manager",
+   "permlevel": 0,
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 0
+  },
+  {
+   "role": "Travel Staff",
+   "permlevel": 0,
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

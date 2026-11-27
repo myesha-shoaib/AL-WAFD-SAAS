@@ -1,0 +1,105 @@
+{
+  "doctype": "DocType",
+  "name": "WhatsApp Delivery Log",
+  "module": "Al Wafd",
+  "engine": "InnoDB",
+  "field_order": [
+    "smart_alert",
+    "customer",
+    "recipient",
+    "delivery_key",
+    "template_name",
+    "message_id",
+    "status",
+    "sent_on",
+    "delivered_on",
+    "read_on",
+    "error_message"
+  ],
+  "fields": [
+    {
+      "fieldname": "smart_alert",
+      "label": "Smart Alert",
+      "fieldtype": "Link",
+      "options": "Smart Alert",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "read_only": 1
+    },
+    {
+      "fieldname": "recipient",
+      "label": "Recipient Number",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "delivery_key",
+      "label": "Delivery Key",
+      "fieldtype": "Data",
+      "unique": 1,
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "template_name",
+      "label": "Template Name",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "message_id",
+      "label": "WhatsApp Message ID",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Delivery Status",
+      "fieldtype": "Select",
+      "options": "Pending\nSubmitted\nSent\nDelivered\nRead\nFailed",
+      "default": "Pending",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "sent_on",
+      "label": "Submitted On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "delivered_on",
+      "label": "Delivered On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "read_on",
+      "label": "Read On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "error_message",
+      "label": "Error Message",
+      "fieldtype": "Small Text",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "report": 1
+    }
+  ],
+  "track_changes": 1,
+  "autoname": "hash"
+}

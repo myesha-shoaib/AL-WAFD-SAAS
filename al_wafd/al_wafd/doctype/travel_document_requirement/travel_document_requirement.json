@@ -1,0 +1,22 @@
+{
+ "doctype": "DocType",
+ "name": "Travel Document Requirement",
+ "module": "Al Wafd",
+ "istable": 1,
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "document_type"
+ ],
+ "fields": [
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Select",
+   "label": "Required Document",
+   "options": "Passport\nVisa\nCNIC\nNational ID\nBirth Certificate\nTravel Insurance\nFlight Ticket\nHotel Voucher\nOther\nPassport Photo\nMarriage Certificate\nVaccination Certificate",
+   "reqd": 1,
+   "in_list_view": 1
+  }
+ ],
+ "permissions": []
+}

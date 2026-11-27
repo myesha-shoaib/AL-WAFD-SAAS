@@ -1,0 +1,97 @@
+{
+  "doctype": "DocType",
+  "name": "Al Wafd AI Knowledge",
+  "module": "Al Wafd",
+  "autoname": "format:AWKB-{#####}",
+  "engine": "InnoDB",
+  "title_field": "question",
+  "track_changes": 1,
+  "allow_rename": 0,
+  "allow_bulk_edit": 0,
+  "index_web_pages_for_search": 0,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "field_order": [
+    "question",
+    "answer",
+    "keywords",
+    "status",
+    "approval_section",
+    "approved_by",
+    "approved_on"
+  ],
+  "fields": [
+    {
+      "fieldname": "question",
+      "label": "Question",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "answer",
+      "label": "Answer",
+      "fieldtype": "Small Text",
+      "reqd": 1,
+      "description": "Public guidance only. Never enter customer-specific or confidential information."
+    },
+    {
+      "fieldname": "keywords",
+      "label": "Search Keywords",
+      "fieldtype": "Small Text",
+      "description": "Comma-separated search phrases, including alternative languages."
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Draft\nApproved\nDisabled",
+      "default": "Draft",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "approval_section",
+      "label": "Approval Details",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "approved_by",
+      "label": "Approved By",
+      "fieldtype": "Link",
+      "options": "User",
+      "read_only": 1,
+      "no_copy": 1
+    },
+    {
+      "fieldname": "approved_on",
+      "label": "Approved On",
+      "fieldtype": "Datetime",
+      "read_only": 1,
+      "no_copy": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "Travel Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "Travel Staff",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    }
+  ]
+}

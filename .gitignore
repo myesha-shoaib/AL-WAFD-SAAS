@@ -53,3 +53,33 @@ jspm_packages/
 
 # Aider AI Chat
 .aider*
+
+# Local development backups
+*.bak
+*.bak.*
+*.step*.bak
+*.before_*
+
+*.backup_*
+*.bak-*
+.env.*
+!.env.example
+
+# Additional local development backups
+*.bak_*
+*.backup
+*.backup.*
+*.orig
+*.rej
+
+# Local secrets and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+site_config.json
+common_site_config.json
+
+# Local development backups
+*.before_*
+*.backup_*

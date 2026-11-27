@@ -1,0 +1,111 @@
+.aw-otp-login {
+    width: 100%;
+}
+
+.aw-otp-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: #f1f5f9;
+    color: var(--al-wafd-primary, #0b1930);
+    margin-bottom: 20px;
+}
+
+.aw-otp-login h2 {
+    font-size: 24px;
+    margin: 0 0 10px;
+    color: var(--al-wafd-primary, #0b1930);
+}
+
+.aw-otp-login p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #64748b;
+    margin-bottom: 24px;
+}
+
+.aw-otp-login form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.aw-otp-login label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #334155;
+}
+
+.aw-otp-login input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #dce3eb;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.aw-otp-login input:focus {
+    outline: none;
+    border-color: var(--al-wafd-secondary, #c9a46a);
+}
+
+.aw-otp-login small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.aw-otp-login button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: var(--al-wafd-primary, #0b1930);
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.aw-otp-login button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.aw-otp-login .aw-otp-link {
+    background: transparent;
+    color: var(--al-wafd-primary, #0b1930);
+    padding: 5px;
+}
+
+.aw-otp-login .aw-otp-code {
+    text-align: center;
+    letter-spacing: 12px;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.aw-otp-error,
+.aw-otp-message {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.aw-otp-error {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.aw-otp-message {
+    background: #f0fdf4;
+    color: #166534;
+}

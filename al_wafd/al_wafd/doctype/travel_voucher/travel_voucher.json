@@ -1,0 +1,103 @@
+{
+ "doctype": "DocType",
+ "name": "Travel Voucher",
+ "module": "Al Wafd",
+ "custom": 0,
+ "autoname": "format:VCH-{YYYY}-{#####}",
+ "engine": "InnoDB",
+ "field_order": [
+  "travel_booking",
+  "customer",
+  "voucher_type",
+  "voucher_number",
+  "service_date",
+  "provider",
+  "description",
+  "voucher_file",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "travel_booking",
+   "fieldtype": "Link",
+   "label": "Travel Booking",
+   "options": "Travel Booking",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "voucher_type",
+   "fieldtype": "Select",
+   "label": "Voucher Type",
+   "options": "Hotel\nTransport\nFlight\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "voucher_number",
+   "fieldtype": "Data",
+   "label": "Voucher Number"
+  },
+  {
+   "fieldname": "service_date",
+   "fieldtype": "Date",
+   "label": "Service Date"
+  },
+  {
+   "fieldname": "provider",
+   "fieldtype": "Data",
+   "label": "Provider"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "voucher_file",
+   "fieldtype": "Attach",
+   "label": "Voucher File"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nIssued\nCancelled",
+   "default": "Draft",
+   "reqd": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Travel Staff",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1
+  },
+  {
+   "role": "Travel Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

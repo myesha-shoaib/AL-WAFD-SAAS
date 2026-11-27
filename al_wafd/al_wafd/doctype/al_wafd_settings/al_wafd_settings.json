@@ -1,0 +1,185 @@
+{
+  "doctype": "DocType",
+  "name": "Al Wafd Settings",
+  "module": "Al Wafd",
+  "engine": "InnoDB",
+  "issingle": 1,
+  "track_changes": 1,
+  "field_order": [
+    "business_section",
+    "company",
+    "country",
+    "currency",
+    "timezone",
+    "configuration_status",
+    "branding_section",
+    "brand_name",
+    "brand_logo",
+    "primary_color",
+    "secondary_color",
+    "portal_favicon",
+    "contact_section",
+    "support_email",
+    "support_phone",
+    "support_whatsapp",
+    "website",
+    "regulatory_section",
+    "tax_status",
+    "nusuk_status",
+    "mofa_status",
+    "einvoicing_status",
+    "regulatory_notes",
+    "existing_systems",
+    "business_notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "business_section",
+      "label": "Business Configuration",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "company",
+      "label": "Default Company",
+      "fieldtype": "Link",
+      "options": "Company"
+    },
+    {
+      "fieldname": "country",
+      "label": "Country",
+      "fieldtype": "Link",
+      "options": "Country"
+    },
+    {
+      "fieldname": "currency",
+      "label": "Currency",
+      "fieldtype": "Link",
+      "options": "Currency"
+    },
+    {
+      "fieldname": "timezone",
+      "label": "Business Timezone",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "configuration_status",
+      "label": "Configuration Status",
+      "fieldtype": "Select",
+      "options": "Provisional\nConfirmed",
+      "default": "Provisional"
+    },
+    {
+      "fieldname": "branding_section",
+      "label": "Portal Branding",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "brand_name",
+      "label": "Brand Name",
+      "fieldtype": "Data",
+      "default": "Al Wafd"
+    },
+    {
+      "fieldname": "brand_logo",
+      "label": "Brand Logo",
+      "fieldtype": "Attach Image"
+    },
+    {
+      "fieldname": "primary_color",
+      "label": "Primary Color",
+      "fieldtype": "Color"
+    },
+    {
+      "fieldname": "secondary_color",
+      "label": "Secondary Color",
+      "fieldtype": "Color"
+    },
+    {
+      "fieldname": "portal_favicon",
+      "label": "Portal Favicon",
+      "fieldtype": "Attach Image"
+    },
+    {
+      "fieldname": "contact_section",
+      "label": "Contact Information",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "support_email",
+      "label": "Support Email",
+      "fieldtype": "Data",
+      "options": "Email"
+    },
+    {
+      "fieldname": "support_phone",
+      "label": "Support Phone",
+      "fieldtype": "Data",
+      "options": "Phone"
+    },
+    {
+      "fieldname": "support_whatsapp",
+      "label": "Support WhatsApp",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "website",
+      "label": "Official Website",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "regulatory_section",
+      "label": "Regulatory Configuration",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "tax_status",
+      "label": "Tax Configuration",
+      "fieldtype": "Select",
+      "options": "Pending Confirmation\nConfirmed",
+      "default": "Pending Confirmation"
+    },
+    {
+      "fieldname": "nusuk_status",
+      "label": "Nusuk Requirements",
+      "fieldtype": "Select",
+      "options": "Pending Verification\nVerified\nNot Applicable",
+      "default": "Pending Verification"
+    },
+    {
+      "fieldname": "mofa_status",
+      "label": "MOFA Requirements",
+      "fieldtype": "Select",
+      "options": "Pending Verification\nVerified\nNot Applicable",
+      "default": "Pending Verification"
+    },
+    {
+      "fieldname": "einvoicing_status",
+      "label": "E-Invoicing Requirements",
+      "fieldtype": "Select",
+      "options": "Pending Verification\nVerified\nNot Applicable",
+      "default": "Pending Verification"
+    },
+    {
+      "fieldname": "regulatory_notes",
+      "label": "Regulatory Notes",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "existing_systems",
+      "label": "Existing Business Systems",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "business_notes",
+      "label": "Business Notes",
+      "fieldtype": "Small Text"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1
+    }
+  ]
+}

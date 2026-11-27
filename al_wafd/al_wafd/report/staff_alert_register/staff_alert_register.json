@@ -1,0 +1,17 @@
+{
+  "doctype": "Report",
+  "name": "Staff Alert Register",
+  "report_name": "Staff Alert Register",
+  "ref_doctype": "Smart Alert",
+  "report_type": "Script Report",
+  "is_standard": "Yes",
+  "module": "Al Wafd",
+  "disabled": 0,
+  "add_total_row": 0,
+  "prepared_report": 0,
+  "roles": [
+    {"role": "System Manager"},
+    {"role": "Travel Manager"},
+    {"role": "Travel Staff"}
+  ]
+}

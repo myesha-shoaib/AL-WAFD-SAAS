@@ -1,0 +1,527 @@
+
+.document-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border: 1px solid #e5d5bb;
+  border-radius: 9px;
+  background: #fff9ef;
+  color: #98703c;
+  cursor: pointer;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.document-view-btn:hover {
+  background: #f5e8d2;
+}
+
+.document-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 24px;
+}
+
+.document-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+
+.document-detail span {
+  color: #8a96a8;
+  font-size: 12px;
+}
+
+.document-detail strong {
+  color: #172b48;
+  font-size: 14px;
+}
+
+.document-details-actions {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  padding: 18px 24px;
+}
+
+.document-details-actions .traveller-form-field {
+  flex: 1;
+}
+
+.document-file-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 16px 24px;
+  color: #8a96a8;
+  font-size: 12px;
+}
+
+.document-notice {
+  padding: 14px;
+  color: #98703c;
+}
+
+@media (max-width: 650px) {
+  .document-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .document-details-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.document-file-section {
+  padding: 18px 24px;
+  border-top: 1px solid #edf0f5;
+}
+
+.document-file-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.document-preview {
+  margin-top: 18px;
+  border: 1px solid #e5eaf0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.document-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  margin: auto;
+  object-fit: contain;
+}
+
+.document-preview iframe {
+  display: block;
+  width: 100%;
+  height: 420px;
+  border: 0;
+}
+
+.traveller-modal {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* STEP 154-G: Compact Document Details Modal */
+
+.traveller-modal:has(.document-details-grid) {
+  width: min(760px, 96vw);
+  max-width: 760px;
+  max-height: 88dvh;
+  padding: 20px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.traveller-modal:has(.document-details-grid) .traveller-modal-header {
+  top: -20px;
+  margin-bottom: 12px;
+  padding: 12px 0;
+}
+
+.document-details-grid {
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.document-detail {
+  padding: 12px 14px;
+  border: 1px solid #edf0f5;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.document-detail span {
+  font-size: 11px;
+}
+
+.document-detail strong {
+  font-size: 13px;
+}
+
+.document-details-actions {
+  padding: 16px 0;
+  gap: 12px;
+}
+
+.document-file-section {
+  padding: 16px 0;
+}
+
+.document-file-buttons button {
+  min-height: 42px;
+}
+
+.document-preview {
+  max-height: 360px;
+  overflow: auto;
+}
+
+.document-preview img {
+  max-height: 340px;
+}
+
+.document-preview iframe {
+  height: 340px;
+}
+
+@media (max-width: 650px) {
+  .traveller-modal:has(.document-details-grid) {
+    width: 100%;
+    max-height: 92dvh;
+    padding: 16px;
+  }
+
+  .traveller-modal:has(.document-details-grid) .traveller-modal-header {
+    top: -16px;
+  }
+
+  .document-details-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .document-details-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .document-file-buttons {
+    flex-direction: column;
+  }
+
+  .document-file-buttons button {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .document-preview iframe {
+    height: 300px;
+  }
+}
+
+
+/* STEP 154-H — Responsive Documents Directory */
+
+.documents-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.documents-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+
+.documents-table th,
+.documents-table td {
+  padding: 13px 9px;
+  font-size: 11px;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.documents-table th {
+  white-space: normal;
+  line-height: 1.4;
+  letter-spacing: 0.3px;
+}
+
+.documents-table th:nth-child(1) { width: 15%; }
+.documents-table th:nth-child(2) { width: 13%; }
+.documents-table th:nth-child(3) { width: 13%; }
+.documents-table th:nth-child(4) { width: 10%; }
+.documents-table th:nth-child(5) { width: 14%; }
+.documents-table th:nth-child(6) { width: 11%; }
+.documents-table th:nth-child(7) { width: 11%; }
+.documents-table th:nth-child(8) { width: 13%; }
+
+.documents-table .document-view-btn {
+  padding: 8px;
+  font-size: 10px;
+  white-space: normal;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .documents-table {
+    min-width: 850px;
+    table-layout: auto;
+  }
+
+  .documents-table th,
+  .documents-table td {
+    padding: 12px 10px;
+  }
+}
+
+/* STEP 154-I.5 — Document Search, Filters & Pagination */
+
+.documents-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.documents-filter-bar input,
+.documents-filter-bar select {
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid #e1e7ef;
+  border-radius: 9px;
+  background: #fff;
+  color: #172b48;
+  font-size: 12px;
+}
+
+.documents-filter-bar input {
+  flex: 1 1 230px;
+  min-width: 180px;
+}
+
+.documents-filter-bar select {
+  flex: 1 1 145px;
+  min-width: 130px;
+}
+
+.documents-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 20px;
+  border-top: 1px solid #edf0f5;
+  color: #526075;
+  font-size: 12px;
+}
+
+.documents-pagination > div,
+.documents-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.documents-pagination select,
+.documents-pagination button {
+  padding: 8px 12px;
+  border: 1px solid #e1e7ef;
+  border-radius: 8px;
+  background: #fff;
+  color: #172b48;
+  cursor: pointer;
+}
+
+.documents-pagination button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+  .documents-filter-bar {
+    padding: 14px;
+  }
+
+  .documents-filter-bar input,
+  .documents-filter-bar select {
+    flex: 1 1 100%;
+  }
+
+  .documents-pagination {
+    padding: 14px;
+  }
+}
+
+
+/* STEP 154-J.4 — Expiry Dashboard Cards */
+
+.documents-expiry-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.documents-expiry-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 22px;
+  border: 1px solid #e1e7ef;
+  border-radius: 16px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.documents-expiry-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(20, 40, 70, .08);
+}
+
+.documents-expiry-card span {
+  font-size: 13px;
+  font-weight: 700;
+  color: #526075;
+}
+
+.documents-expiry-card strong {
+  font-size: 32px;
+  color: #172b48;
+}
+
+.documents-expiry-card small {
+  font-size: 11px;
+  color: #8a96a8;
+}
+
+.documents-expiry-valid {
+  border-top: 4px solid #22a06b;
+}
+
+.documents-expiry-expiring {
+  border-top: 4px solid #e9a23b;
+}
+
+.documents-expiry-expired {
+  border-top: 4px solid #d94c4c;
+}
+
+.documents-expiry-card.is-active {
+  background: #f4f7fb;
+  outline: 2px solid #b58d52;
+}
+
+.documents-summary-error {
+  color: #b42318;
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .documents-expiry-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.documents-expiry-missing {
+  border-top: 4px solid #8b5cf6;
+}
+
+@media (max-width: 1100px) {
+  .documents-expiry-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .documents-expiry-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* STEP 154-K — Document Editing */
+
+.document-edit-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 12px 0;
+}
+
+.document-edit-toolbar button,
+.document-edit-form > button {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 18px;
+  background: #bc955b;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.document-edit-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 18px;
+  margin-bottom: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.document-edit-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.document-edit-form input,
+.document-edit-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d5dce5;
+  border-radius: 8px;
+  padding: 10px;
+  font: inherit;
+}
+
+.document-edit-remarks {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 600px) {
+  .document-edit-form {
+    grid-template-columns: 1fr;
+  }
+  .document-edit-remarks {
+    grid-column: auto;
+  }
+}
+
+
+/* STEP 154-K.3 — Country Search Dropdown */
+
+.document-edit-form .searchable-link {
+  position: relative;
+  min-width: 0;
+}
+
+.document-edit-form .searchable-link-control {
+  position: relative;
+}
+
+.document-edit-form .searchable-link-options {
+  z-index: 100;
+}
+
+.document-edit-form .searchable-link input {
+  width: 100%;
+}

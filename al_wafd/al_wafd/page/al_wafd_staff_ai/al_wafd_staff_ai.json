@@ -1,0 +1,20 @@
+{
+  "doctype": "Page",
+  "name": "al-wafd-staff-ai",
+  "page_name": "al-wafd-staff-ai",
+  "title": "Al Wafd Staff AI",
+  "module": "Al Wafd",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "System Manager"
+    },
+    {
+      "role": "Travel Manager"
+    },
+    {
+      "role": "Travel Staff"
+    }
+  ]
+}

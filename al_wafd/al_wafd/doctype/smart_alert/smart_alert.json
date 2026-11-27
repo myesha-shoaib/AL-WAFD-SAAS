@@ -1,0 +1,225 @@
+{
+  "actions": [],
+  "allow_bulk_edit": 0,
+  "allow_rename": 1,
+  "autoname": "ALT-.YYYY.-.#####",
+  "creation": "2026-11-21 01:07:32.249696",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "alert_information",
+    "alert_type",
+    "customer",
+    "traveller_profile",
+    "travel_booking",
+    "travel_enquiry",
+    "alert_date",
+    "due_date",
+    "priority",
+    "status",
+    "message",
+    "notification_channel",
+    "sent_on",
+    "alert_key",
+    "response_tracking_section",
+    "acknowledged_by",
+    "acknowledged_on",
+    "resolved_by",
+    "resolved_on",
+    "resolution_source",
+    "resolution_remarks"
+  ],
+  "fields": [
+    {
+      "fieldname": "alert_information",
+      "fieldtype": "Section Break",
+      "label": "Alert Information"
+    },
+    {
+      "fieldname": "alert_type",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Alert Type\t",
+      "reqd": 1,
+      "options": "Passport Expiry\nVisa Expiry\nDocument Expiry\nMissing Document\nVisa Application Pending\nTravel Departure\nPayment Due\nBooking Status Change\nQuote Gone Quiet"
+    },
+    {
+      "fieldname": "customer",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Customer",
+      "options": "Customer",
+      "reqd": 1
+    },
+    {
+      "fieldname": "traveller_profile",
+      "fieldtype": "Link",
+      "label": "Traveller Profile",
+      "options": "Traveller Profile"
+    },
+    {
+      "fieldname": "travel_booking",
+      "fieldtype": "Link",
+      "label": "Travel Booking",
+      "options": "Travel Booking"
+    },
+    {
+      "fieldname": "travel_enquiry",
+      "label": "Travel Enquiry",
+      "fieldtype": "Link",
+      "options": "Travel Enquiry",
+      "read_only": 1
+    },
+    {
+      "fieldname": "alert_date",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Alert Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "due_date",
+      "fieldtype": "Date",
+      "label": "Due Date\t"
+    },
+    {
+      "default": "Medium",
+      "fieldname": "priority",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Priority",
+      "options": "Low\nMedium\nHigh\nCritical",
+      "reqd": 1
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "Pending\nSent\nResolved\nCancelled",
+      "reqd": 1
+    },
+    {
+      "fieldname": "message",
+      "fieldtype": "Small Text",
+      "label": "Message"
+    },
+    {
+      "fieldname": "notification_channel",
+      "fieldtype": "Select",
+      "label": "Notification Channel",
+      "options": "Email\nWhatsApp\nPortal"
+    },
+    {
+      "fieldname": "sent_on",
+      "fieldtype": "Datetime",
+      "label": "Sent On"
+    },
+    {
+      "fieldname": "alert_key",
+      "fieldtype": "Data",
+      "label": "Alert Key",
+      "hidden": 1,
+      "read_only": 1,
+      "unique": 1,
+      "no_copy": 1
+    },
+    {
+      "fieldname": "response_tracking_section",
+      "fieldtype": "Section Break",
+      "label": "Response and Resolution Tracking"
+    },
+    {
+      "fieldname": "acknowledged_by",
+      "fieldtype": "Link",
+      "options": "User",
+      "label": "Acknowledged By",
+      "read_only": 1,
+      "no_copy": 1
+    },
+    {
+      "fieldname": "acknowledged_on",
+      "fieldtype": "Datetime",
+      "label": "Acknowledged On",
+      "read_only": 1,
+      "no_copy": 1
+    },
+    {
+      "fieldname": "resolved_by",
+      "fieldtype": "Link",
+      "options": "User",
+      "label": "Resolved By",
+      "read_only": 1,
+      "no_copy": 1
+    },
+    {
+      "fieldname": "resolved_on",
+      "fieldtype": "Datetime",
+      "label": "Resolved On",
+      "read_only": 1,
+      "no_copy": 1
+    },
+    {
+      "fieldname": "resolution_source",
+      "fieldtype": "Select",
+      "options": "\nAutomatic\nManual",
+      "label": "Resolution Source",
+      "read_only": 1,
+      "no_copy": 1
+    },
+    {
+      "fieldname": "resolution_remarks",
+      "fieldtype": "Small Text",
+      "label": "Resolution Remarks",
+      "read_only": 1,
+      "no_copy": 1
+    }
+  ],
+  "grid_page_length": 50,
+  "index_web_pages_for_search": 0,
+  "link_display_mode": "Search",
+  "links": [],
+  "modified": "2026-11-21 01:20:41.118982",
+  "modified_by": "Administrator",
+  "module": "Al Wafd",
+  "name": "Smart Alert",
+  "naming_rule": "Expression",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "role": "Travel Staff",
+      "permlevel": 0,
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0
+    },
+    {
+      "role": "Travel Manager",
+      "permlevel": 0,
+      "read": 1,
+      "report": 1,
+      "create": 0,
+      "write": 0,
+      "delete": 0
+    }
+  ],
+  "row_format": "Dynamic",
+  "rows_threshold_for_grid_search": 20,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1
+}

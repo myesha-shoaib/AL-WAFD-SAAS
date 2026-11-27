@@ -1,0 +1,189 @@
+.agent-clients {
+  margin-top: 25px;
+  padding: 26px;
+  border: 1px solid #e2e8f0;
+  border-radius: 17px;
+  background: white;
+}
+
+.agent-clients-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.agent-clients-header h2,
+.agent-clients-header h3 {
+  margin: 0 0 7px;
+}
+
+.agent-clients-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.agent-refresh,
+.agent-pagination button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: white;
+  cursor: pointer;
+}
+
+.agent-client-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  max-width: 400px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  color: #64748b;
+  margin-bottom: 22px;
+}
+
+.agent-client-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  font-size: 13px;
+  background: transparent;
+}
+
+.agent-client-empty {
+  text-align: center;
+  padding: 55px 20px;
+  color: #64748b;
+}
+
+.agent-client-empty svg {
+  color: var(--agent-primary, #176b57);
+}
+
+.agent-client-empty h3 {
+  color: #172033;
+  margin: 15px 0 8px;
+}
+
+.agent-client-empty p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.agent-client-table-wrap {
+  overflow-x: auto;
+}
+
+.agent-client-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.agent-client-table th {
+  padding: 15px;
+  text-align: left;
+  background: #f8fafc;
+  color: #64748b;
+}
+
+.agent-client-table td {
+  padding: 17px 15px;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.agent-view-client {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: #e9f5ef;
+  color: var(--agent-primary, #176b57);
+  padding: 9px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.agent-pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.agent-pagination button:disabled,
+.agent-view-client:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.agent-client-detail {
+  margin-top: 25px;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  background: #f8fafc;
+}
+
+.agent-client-detail p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  .agent-clients {
+    padding: 16px;
+  }
+}
+
+/* AL WAFD RESPONSIVE REFINEMENT */
+
+.agent-clients,
+.agent-client-detail,
+.agent-client-table-wrap {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.agent-client-table-wrap {
+    overflow-x: auto;
+}
+
+.agent-client-search input {
+    min-width: 0;
+}
+
+.agent-clients-header > * {
+    min-width: 0;
+}
+
+.agent-refresh {
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .agent-client-detail {
+        padding: 12px;
+    }
+
+    .agent-clients {
+        padding: 14px;
+    }
+
+    .agent-pagination {
+        flex-wrap: wrap;
+    }
+}

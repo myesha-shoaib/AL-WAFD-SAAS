@@ -1,0 +1,138 @@
+{
+  "actions": [],
+  "allow_bulk_edit": 0,
+  "allow_rename": 1,
+  "autoname": "DOC-.YYYY.-.#####",
+  "creation": "2026-11-21 00:52:27.809547",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "document_information_section",
+    "traveller_profile",
+    "customer",
+    "document_type",
+    "document_number",
+    "issue_date",
+    "expiry_date",
+    "issuing_country",
+    "document_file",
+    "verification_status",
+    "remarks"
+  ],
+  "fields": [
+    {
+      "fieldname": "document_information_section",
+      "fieldtype": "Section Break",
+      "label": "Document Information"
+    },
+    {
+      "fieldname": "traveller_profile",
+      "fieldtype": "Link",
+      "label": "Traveller Profile",
+      "options": "Traveller Profile"
+    },
+    {
+      "fieldname": "customer",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Customer",
+      "options": "Customer",
+      "reqd": 1
+    },
+    {
+      "fieldname": "document_type",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Document Type",
+      "options": "Passport\nVisa\nCNIC\nNational ID\nBirth Certificate\nTravel Insurance\nFlight Ticket\nHotel Voucher\nOther\nPassport Photo\nMarriage Certificate\nVaccination Certificate",
+      "reqd": 1
+    },
+    {
+      "fieldname": "document_number",
+      "fieldtype": "Data",
+      "label": "Document Number"
+    },
+    {
+      "fieldname": "issue_date",
+      "fieldtype": "Date",
+      "label": "Issue Date"
+    },
+    {
+      "fieldname": "expiry_date",
+      "fieldtype": "Date",
+      "label": "Expiry Date"
+    },
+    {
+      "fieldname": "issuing_country",
+      "fieldtype": "Link",
+      "label": "Issuing Country",
+      "options": "Country"
+    },
+    {
+      "fieldname": "document_file",
+      "fieldtype": "Attach",
+      "in_list_view": 1,
+      "label": "Document File",
+      "reqd": 1
+    },
+    {
+      "default": "Pending",
+      "fieldname": "verification_status",
+      "fieldtype": "Select",
+      "label": "Verification Status",
+      "options": "Pending\nUnder Review\nVerified\nRejected\nExpired"
+    },
+    {
+      "fieldname": "remarks",
+      "fieldtype": "Small Text",
+      "label": "Remarks"
+    }
+  ],
+  "grid_page_length": 50,
+  "index_web_pages_for_search": 0,
+  "link_display_mode": "Search",
+  "links": [],
+  "modified": "2026-11-21 01:05:45.709106",
+  "modified_by": "Administrator",
+  "module": "Al Wafd",
+  "name": "Traveller Document",
+  "naming_rule": "Expression",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "role": "Travel Manager",
+      "permlevel": 0,
+      "read": 1,
+      "create": 1,
+      "write": 1,
+      "delete": 0
+    },
+    {
+      "role": "Travel Staff",
+      "permlevel": 0,
+      "read": 1,
+      "create": 1,
+      "write": 1,
+      "delete": 0
+    }
+  ],
+  "row_format": "Dynamic",
+  "rows_threshold_for_grid_search": 20,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1,
+  "protect_attached_files": 1
+}

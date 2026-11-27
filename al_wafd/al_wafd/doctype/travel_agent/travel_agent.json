@@ -1,0 +1,93 @@
+{
+  "doctype": "DocType",
+  "name": "Travel Agent",
+  "module": "Al Wafd",
+  "engine": "InnoDB",
+  "autoname": "format:AGT-{YYYY}-{#####}",
+  "title_field": "agent_name",
+  "search_fields": "agent_name,company_name,email",
+  "track_changes": 1,
+  "field_order": [
+    "agent_name",
+    "company_name",
+    "email",
+    "mobile_number",
+    "whatsapp_number",
+    "whatsapp_opt_in",
+    "user",
+    "status"
+  ],
+  "fields": [
+    {
+      "fieldname": "agent_name",
+      "label": "Agent Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "company_name",
+      "label": "Company Name",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "email",
+      "label": "Email",
+      "fieldtype": "Data",
+      "options": "Email"
+    },
+    {
+      "fieldname": "mobile_number",
+      "label": "Mobile Number",
+      "fieldtype": "Data",
+      "options": "Phone"
+    },
+    {
+      "fieldname": "whatsapp_number",
+      "label": "WhatsApp Number",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "whatsapp_opt_in",
+      "label": "WhatsApp Notification Consent",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "user",
+      "label": "Portal User",
+      "fieldtype": "Link",
+      "options": "User",
+      "unique": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Active\nInactive",
+      "default": "Active",
+      "reqd": 1,
+      "in_list_view": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "Travel Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "Travel Staff",
+      "read": 1
+    }
+  ]
+}

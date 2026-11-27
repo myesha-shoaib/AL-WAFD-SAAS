@@ -1,0 +1,113 @@
+.aw-document-checklist {
+  margin: 18px 0;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.aw-document-checklist h4 {
+  font-size: 14px;
+  margin: 0 0 14px;
+  color: #17324d;
+}
+
+.aw-document-checklist > p {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.aw-checklist-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 9px;
+  margin-bottom: 9px;
+  overflow-wrap: anywhere;
+}
+
+.aw-checklist-row.verified {
+  color: #166534;
+  background: #ecfdf5;
+}
+
+.aw-checklist-row.pending {
+  color: #92400e;
+  background: #fffbeb;
+}
+
+.aw-checklist-row.missing {
+  color: #b42318;
+  background: #fff1f2;
+}
+
+.aw-checklist-row > svg {
+  flex-shrink: 0;
+}
+
+.aw-checklist-info {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.aw-checklist-info strong {
+  font-size: 13px;
+}
+
+.aw-checklist-info small,
+.aw-checklist-info span {
+  font-size: 11px;
+}
+
+.aw-checklist-row button,
+.aw-wallet-upload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid currentColor;
+  background: white;
+  color: inherit;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.aw-passport-details {
+  display: grid;
+  gap: 8px;
+  background: #f8fafc;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+
+.aw-passport-details p {
+  margin: 0;
+  line-height: 1.6;
+  color: #64748b;
+}
+
+.aw-passport-details strong {
+  color: #17324d;
+}
+
+.aw-wallet-upload {
+  color: #17324d;
+  width: fit-content;
+}
+
+.client-document {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .aw-checklist-row {
+    flex-wrap: wrap;
+  }
+}

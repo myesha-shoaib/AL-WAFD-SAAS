@@ -1,0 +1,107 @@
+.booking-services {
+  display: grid;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.booking-service-card {
+  padding: 24px;
+  border: 1px solid #dbe3ed;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.booking-service-card h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  color: #172033;
+}
+
+.booking-service-card p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.booking-service-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.booking-service-heading strong {
+  background: #e8f3ed;
+  color: #166534;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.booking-service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+
+.booking-service-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.booking-service-grid input,
+.booking-service-grid select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  border: 1px solid #dbe3ed;
+  border-radius: 7px;
+  background: #fff;
+}
+
+.itinerary-editor-row,
+.voucher-editor-row {
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  margin-top: 16px;
+}
+
+.booking-service-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.booking-services button {
+  padding: 10px 16px;
+  border: 1px solid #dbe3ed;
+  border-radius: 7px;
+  background: #f8fafc;
+  color: #172033;
+  cursor: pointer;
+}
+
+.booking-services button:hover {
+  background: #e2e8f0;
+}
+
+.booking-services button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .booking-service-card {
+    padding: 15px;
+  }
+
+  .booking-service-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,115 @@
+{
+ "doctype": "DocType",
+ "name": "Al Wafd WhatsApp Settings",
+ "module": "Al Wafd",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "api_configuration",
+  "api_version",
+  "phone_number_id",
+  "business_account_id",
+  "access_token",
+  "webhook_verify_token",
+  "app_secret",
+  "template_configuration",
+  "alert_template",
+  "template_language",
+  "otp_section",
+  "otp_enabled",
+  "otp_template",
+  "otp_template_language"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "label": "Enable WhatsApp Notifications",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "api_configuration",
+   "label": "API Configuration",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "api_version",
+   "label": "Graph API Version",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "phone_number_id",
+   "label": "Phone Number ID",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "business_account_id",
+   "label": "WhatsApp Business Account ID",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "access_token",
+   "label": "Access Token",
+   "fieldtype": "Password"
+  },
+  {
+   "fieldname": "webhook_verify_token",
+   "label": "Webhook Verify Token",
+   "fieldtype": "Password"
+  },
+  {
+   "fieldname": "app_secret",
+   "label": "Meta App Secret",
+   "fieldtype": "Password"
+  },
+  {
+   "fieldname": "template_configuration",
+   "label": "Message Template Configuration",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "alert_template",
+   "label": "Approved Alert Template",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "template_language",
+   "label": "Template Language",
+   "fieldtype": "Data",
+   "default": "en"
+  },
+  {
+   "fieldname": "otp_section",
+   "fieldtype": "Section Break",
+   "label": "WhatsApp OTP Authentication"
+  },
+  {
+   "fieldname": "otp_enabled",
+   "fieldtype": "Check",
+   "label": "Enable WhatsApp OTP Login",
+   "default": "0"
+  },
+  {
+   "fieldname": "otp_template",
+   "fieldtype": "Data",
+   "label": "Authentication Template Name",
+   "depends_on": "eval:doc.otp_enabled"
+  },
+  {
+   "fieldname": "otp_template_language",
+   "fieldtype": "Data",
+   "label": "Authentication Template Language",
+   "default": "en",
+   "depends_on": "eval:doc.otp_enabled"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1
+  }
+ ],
+ "track_changes": 1,
+ "issingle": 1
+}
